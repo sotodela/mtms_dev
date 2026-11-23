@@ -147,3 +147,34 @@ any other CLI scale is an **additional** multiplier. Normalization and intensity
 metadata are carried into voltage settings so validation can recover the expected
 amplitude without applying the intensity twice. Old exported results are not
 automatically normalized by the CLI; prepare new results in the plugin first.
+
+## Simulated trial records
+
+[Run simulated targeting trials](README-simulated-trials.md) to generate synthetic
+MEP amplitudes linked to converted target settings and E-field identities.
+It can also reference separately saved cortex field files. No API/device
+connection or stimulation is implemented.
+
+## Modular experiment profiles
+
+All `--config` arguments also accept an experiment JSON selecting separate site,
+device, coil-model, calibration and waveform profiles. For example:
+
+```bash
+python3 api/python/convert_targeting_weights.py targeting_export.json \
+  --config src/neuronavigation/invesalius3/plugins/efield_targeting_area/profiles/experiments/aalto_coilset_5_v230908.json \
+  --scale 1 --output voltage_settings.json
+```
+
+Use the same experiment file with dry-run previews and simulated trials. The
+exported coil model must match the selected coil profile. The original Aalto
+configuration remains supported for old exports. Profiled settings include every
+physical device channel, explicitly zeroing unused channels. Limits, channel
+counts, wiring, waveform ticks and model polarities are profile-driven.
+
+See the [profile guide](../../src/neuronavigation/invesalius3/plugins/efield_targeting_area/profiles/README.md).
+References to Aalto-specific assumptions above describe legacy configuration;
+profiled offline workflows support other devices/channel counts. The current
+InVesalius numerical validation/export backend still supports five coil channels.
+Waveform profiles describe reference timings; no PWM generation, waveform
+programming, device connection or stimulation is implemented.

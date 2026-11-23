@@ -22,30 +22,32 @@ load_calibration = _shared.load_calibration
 convert_export = _shared.convert_export
 file_reference = _shared.file_reference
 
+_profile_spec = importlib.util.spec_from_file_location("_mtms_experiment_profiles", _shared_path.with_name("experiment_profiles.py"))
+_profiles = importlib.util.module_from_spec(_profile_spec)
+_profile_spec.loader.exec_module(_profiles)
+load_configuration = _profiles.load_configuration
+device_runtime = _profiles.device_runtime
+waveform_durations = _profiles.waveform_durations
+profile_signature = _profiles.profile_signature
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path, help="Exported targeting JSON")
-    parser.add_argument("--config", type=Path, required=True, help="Channel/calibration conversion configuration JSON")
+    parser.add_argument("--config", type=Path, required=True, help="Experiment profile or legacy conversion configuration JSON")
     parser.add_argument("--scale", type=float, required=True, help="Positive multiplier on exported weights; never inferred from MEPs")
     parser.add_argument("--target-index", type=int, action="append", help="Convert only this zero-based target index; repeat to select several")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args(argv)
     try:
-        config = load_json(args.config)
-        calibration = config.get("calibration_file")
-        if not isinstance(calibration, str) or not calibration.strip():
-            raise ConversionError("Set calibration_file in the conversion config")
-        calibration = Path(calibration).expanduser()
-        if not calibration.is_absolute():
-            calibration = args.config.resolve().parent / calibration
+        config, calibration, profile_sources = load_configuration(args.config)
         if any(args.output.resolve() == source.resolve() or (args.output.exists() and args.output.samefile(source))
-               for source in (args.export, args.config, calibration)):
+               for source in (args.export, args.config, calibration, *(Path(r['path']) for r in profile_sources))):
             raise ConversionError("Output must not overwrite an input file")
         report = convert_export(load_json(args.export), config, load_calibration(calibration), args.scale, args.target_index)
         report["created_at"] = datetime.now(timezone.utc).isoformat()
         report["sources"] = {"target_export": file_reference(args.export), "conversion_config": file_reference(args.config),
-                             "calibration": file_reference(calibration)}
+                             "calibration": file_reference(calibration), "profiles": profile_sources}
         text = json.dumps(report, indent=2, allow_nan=False) + "\n"
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("w" if args.overwrite else "x", encoding="utf-8") as stream:
