@@ -1,0 +1,16 @@
+{
+  "schema": "mtms.device_profile.v1",
+  "id": "aalto_mk3",
+  "channel_count": 6,
+  "max_voltage_v_by_channel": [
+    1490,
+    1490,
+    1490,
+    1490,
+    1490,
+    1490
+  ],
+  "unused_channel_policy": "zero",
+  "waveform_tick_duration_s": 2.5e-08,
+  "waveform_max_ticks": 65535
+}

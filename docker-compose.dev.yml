@@ -41,11 +41,13 @@ services:
     environment:
       DISPLAY: ${DISPLAY}
       ELECTRIC_FIELD_ENABLE: "true"
+      MTMS_TARGETING_CONFIG_DIR: /app/config/targeting
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - './data/neuronavigation:/app/data/neuronavigation/'
       - './.config/invesalius:/root/.config/invesalius'
+      - './config/targeting:/app/config/targeting:ro'
       - './src/neuronavigation/invesalius3/plugins/efield_targeting_area:/root/.config/invesalius/plugins/efield_targeting_area:ro'
     privileged: true
     network_mode: host

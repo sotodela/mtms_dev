@@ -1,0 +1,12 @@
+{
+  "didt_unit": "A/s",
+  "volts_per_didt": [
+    1.8914044402654902e-05,
+    1.865536335977302e-05,
+    1.894072618084438e-05,
+    1.8915962750780578e-05,
+    1.9753739571435755e-05
+  ],
+  "source_calibration_sha256": "ffa6bd0b73e40b24a183a3944d849831e74c03d80936d5c0848f631b9b1518aa",
+  "source_calibration_repository_path": "src/waveform_approximator/waveform_approximator/data/aalto_mk3/calibration.mat"
+}

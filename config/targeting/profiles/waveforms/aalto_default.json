@@ -1,0 +1,40 @@
+{
+  "schema": "mtms.waveform_profile.v1",
+  "id": "aalto_default_monophasic_60us_30us",
+  "description": "Reference phase timings only; no waveform generation/programming.",
+  "reference": {
+    "tick_duration_s": 2.5e-08,
+    "phases": [
+      "rising",
+      "hold",
+      "falling"
+    ],
+    "durations_ticks_by_device_channel": {
+      "0": [
+        2400,
+        1200,
+        1560
+      ],
+      "1": [
+        2400,
+        1200,
+        1560
+      ],
+      "2": [
+        2400,
+        1200,
+        1600
+      ],
+      "3": [
+        2400,
+        1200,
+        1600
+      ],
+      "4": [
+        2400,
+        1200,
+        1776
+      ]
+    }
+  }
+}

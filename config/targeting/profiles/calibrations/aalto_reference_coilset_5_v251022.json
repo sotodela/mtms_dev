@@ -1,0 +1,10 @@
+{
+  "schema": "mtms.calibration_profile.v1",
+  "id": "aalto_reference_coilset_5_v251022",
+  "device_id": "aalto_mk3",
+  "coil_id": "coilset_5_v251022",
+  "waveform_id": "aalto_default_monophasic_60us_30us",
+  "didt_unit": "A/s",
+  "file": "../../calibration/aalto_mk3.json",
+  "description": "Bundled reference coefficients only; replace with the experiment calibration."
+}

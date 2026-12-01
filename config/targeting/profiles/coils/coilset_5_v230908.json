@@ -1,0 +1,13 @@
+{
+  "schema": "mtms.coil_profile.v1",
+  "id": "coilset_5_v230908",
+  "model_identifier": "coilset_5_v230908",
+  "channel_count": 5,
+  "polarity_corrections": [
+    1,
+    -1,
+    -1,
+    -1,
+    -1
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "mtms.targeting_experiment.v1",
+  "id": "aalto_coilset_5_v251022",
+  "site_profile": "../sites/aalto.json",
+  "device_profile": "../devices/aalto_mk3.json",
+  "coil_profile": "../coils/coilset_5_v251022.json",
+  "calibration_profile": "../calibrations/aalto_reference_coilset_5_v251022.json",
+  "waveform_profile": "../waveforms/aalto_default.json",
+  "basis_didt_unit": "A/s"
+}
